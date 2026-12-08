@@ -18,7 +18,7 @@ export function runAi(players, ball, dt, controlledPlayer, homeTeam = 0) {
       if (ballSpeed > 260 && Math.abs(ball.x - ownGoalX) < 130) {
         targetY += Math.sign(ball.y - player.y) * 10;
       }
-      movePlayer(player, targetX, targetY, dt, false);
+      movePlayer(player, targetX, targetY, dt, false, 0.5);
       const towardGoal = attacksRight ? ball.vx < 0 : ball.vx > 0;
       if (towardGoal && Math.abs(ball.x - player.x) < 30 && Math.abs(ball.y - player.y) < 24 && ball.z < 35) {
         impulse(ball, attacksRight ? 1 : -1, ball.y - player.y, 280, false);
@@ -50,7 +50,11 @@ export function runAi(players, ball, dt, controlledPlayer, homeTeam = 0) {
   const chaser = nearestPlayer(players, ball.x, ball.y, homeTeam === 0 ? 1 : 0);
   if (chaser && Math.hypot(chaser.x - ball.x, chaser.y - ball.y) < 44 && ball.z < 22 && Math.floor(ball.x + ball.y) % 19 < AI_LEVEL * dt * 57) {
     const goalX = chaser.team === 0 ? PITCH.right : PITCH.left;
-    if (Math.abs(goalX - ball.x) < 450) impulse(ball, goalX - ball.x, H / 2 - ball.y, SHOT_POWER * 0.72, true);
+    if (Math.abs(goalX - ball.x) < 450) {
+      const roll = Math.random();
+      const aimY = roll < 0.4 ? H / 2 : roll < 0.7 ? 312 + Math.random() * 14 : 424 + Math.random() * 14;
+      impulse(ball, goalX - ball.x, aimY - ball.y, SHOT_POWER * 0.72, true);
+    }
     else impulse(ball, goalX - ball.x, H / 2 - ball.y, 240, false);
   }
   for (const player of players) {

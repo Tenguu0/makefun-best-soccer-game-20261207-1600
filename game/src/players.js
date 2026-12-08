@@ -32,12 +32,12 @@ export function createPlayers() {
   return players;
 }
 
-export function movePlayer(player, targetX, targetY, dt, sprinting = false) {
+export function movePlayer(player, targetX, targetY, dt, sprinting = false, speedMult = 1) {
   const dx = targetX - player.x;
   const dy = targetY - player.y;
   const distance = Math.hypot(dx, dy);
   const canSprint = sprinting && player.stamina > 0.03;
-  const speed = PLAYER_SPEED * (canSprint ? SPRINT_MULT : 1);
+  const speed = PLAYER_SPEED * (canSprint ? SPRINT_MULT : 1) * speedMult;
   const travel = Math.min(distance, speed * dt);
   if (distance > 0.001) {
     player.vx = dx / distance * (dt ? travel / dt : 0);

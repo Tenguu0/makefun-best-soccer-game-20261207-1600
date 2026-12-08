@@ -8,12 +8,12 @@ export const PLAYER_SPEED = 190;
 export const SPRINT_MULT = 1.55;
 export const STAMINA_DRAIN = 0.34;
 export const STAMINA_REGEN = 0.22;
-export const FRICTION = 0.985;
-export const BALL_CAP = 760;
+export const FRICTION = 0.988;
+export const BALL_CAP = 900;
 export const CURL_STRENGTH = 3.1;
-export const AI_LEVEL = 0.78;
-export const AI_REACTION = 0.22;
-export const SHOT_POWER = 590;
+export const AI_LEVEL = 0.88;
+export const AI_REACTION = 0.28;
+export const SHOT_POWER = 680;
 export const PASS_POWER = 360;
 export const COLORS = {
   skyTop: '#171b36', skyBottom: '#9a5262', grassA: '#26764c', grassB: '#216b45',
