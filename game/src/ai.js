@@ -1,4 +1,4 @@
-import { AI_LEVEL, AI_REACTION, H, PLAYER_R, PITCH, SHOT_POWER, W } from './config.js';
+import { AI_LEVEL, AI_REACTION, GOAL_MOUTH, H, PLAYER_R, PITCH, SHOT_POWER, W } from './config.js';
 import { impulse } from './physics.js';
 import { movePlayer, nearestPlayer } from './players.js';
 
@@ -10,7 +10,10 @@ export function runAi(players, ball, dt, controlledPlayer, homeTeam = 0) {
     const attacksRight = player.team === 0;
     const ownGoalX = attacksRight ? PITCH.left : PITCH.right;
     if (player.role === 'goalkeeper') {
-      let targetY = Math.max(H / 2 - 65, Math.min(H / 2 + 65, H / 2 + (ball.y - H / 2) * 0.2));
+      const mouthTop = (PITCH.top + PITCH.bottom - GOAL_MOUTH) / 2;
+      const mouthBottom = mouthTop + GOAL_MOUTH;
+      const mouthCentre = mouthTop + GOAL_MOUTH / 2;
+      let targetY = Math.max(mouthTop + 12, Math.min(mouthBottom - 12, mouthCentre + (ball.y - mouthCentre) * 0.7));
       let targetX = ownGoalX + (attacksRight ? 34 : -34);
       if (ballSpeed > 260 && Math.abs(ball.x - ownGoalX) < 130) {
         targetY += Math.sign(ball.y - player.y) * 10;
